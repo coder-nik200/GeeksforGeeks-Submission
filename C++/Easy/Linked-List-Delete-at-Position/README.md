@@ -17,7 +17,7 @@
 
 > Given the head of a linked list and an integer x, delete the node at position x and return the updated head of the linked list.
 > 
-> Note: Positions use 1-based indexing.
+> Note: Positions use 1-based indexing. If the only node is deleted, the list becomes empty and nothing is printed for it.
 
 
 ## 📚 Examples
@@ -55,6 +55,6 @@ After deleting the node at 6th position, the linked list is as
 
 ### 🚀 GFG GitHub Sync
 
-<sub>Automatically synced from GeeksforGeeks • Last updated: 2026-10-27</sub>
+<sub>Automatically synced from GeeksforGeeks • Last updated: 2026-12-01</sub>
 
 </div>
