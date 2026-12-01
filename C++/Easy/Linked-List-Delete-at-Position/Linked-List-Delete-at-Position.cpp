@@ -1,50 +1,44 @@
-/* Structure of Linked List Node
+/* Structure of a Linked List node
 class Node {
-	public:
-	int data;
-	Node* next;
-	Node(int data) {
-		this->data = data;
-		this->next = nullptr;
-	}
-};
-*/
+public:
+    int data;
+    Node* next;
+    Node(int data) {
+        this->data = data;
+        this->next = nullptr;
+    }
+};*/
+
 class Solution {
-	public:
-	Node* deleteNode(Node* head, int x) {
-		if (head == nullptr) {
-			return nullptr;
-		}
-		
-		if (x == 1) {
-			while (head != nullptr) {
-				Node* temp = head;
-				head = head->next;
-				delete temp;
-				
-				return head;
-			}
-			
-			return nullptr;
-		}
-		
-		int count = 0;
-		Node* temp = head;
-		Node* prev = nullptr;
-		
-		while (temp != nullptr) {
-			count++;
-			
-			if (count == x) {
-				prev->next = prev->next->next;
-				delete temp;
-				break;
-			} else {
-				prev = temp;
-				temp = temp->next;
-			}
-		}
-		
-		return head;
-	}
+  public:
+    Node *deleteNode(Node *head, int x) {
+      if (head == nullptr)
+        return nullptr;
+
+      Node *temp = head;
+      Node *prev = nullptr;
+      int count = 1;
+
+      // If the first node needs deletion
+      if (x == 1) {
+        head = head->next;
+        delete temp;
+        return head;
+      }
+
+      while (temp != nullptr && count < x) {
+        prev = temp;
+        temp = temp->next;
+        count++;
+      }
+
+      // Value not found
+      if (temp == nullptr)
+        return head;
+
+      prev->next = temp->next;
+      delete temp;
+
+      return head;
+    }
 };
